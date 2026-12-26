@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for dr dianbo liu &middot; cognitive ai for science, nus ophthalmology</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the retinal foundation-model work, and where I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Re-timing mortality risk through individualized modelling of lifespan trajectories</i>, Xu, Peng, Li, Wang, Zhang, Yu, Chong, Xue, Zhang, He, Chew, Bikbov, Kazakbaeva, Jonas, Fu, Liu &amp; Cheng, Nature Biomedical Engineering, 2026 &nbsp;&middot;&nbsp; and <i>Enhancing diagnostic accuracy in rare and common fundus diseases with a knowledge-rich vision-language model</i>, Wang et al., Nature Communications 16(1):5528, 2025.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">Foundation models trained on hundreds of thousands of fundus images.<span class="sting">ophthalmology has a leak that radiology mostly does not: each patient contributes two highly correlated images.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Almost every large retinal dataset is assembled per image rather than per person. That is the natural unit for a camera and the wrong unit for a train and test split.</p>
+          <p>Two eyes of the same patient share age, refraction, blood pressure, glycaemic control, image acquisition session, camera, operator and lighting. <em>If one eye lands in training and the other in test, a model can score well by recognising the patient rather than the disease</em>, and nothing in the code will warn you, because the two images are genuinely different files.</p>
+          <p>The size of the effect is not small. The next tab holds the model, the data and the task fixed and changes only whether the split respects patient boundaries. At a typical inter-eye correlation the simulated gap is about nine AUC points, which is larger than most of the improvements that papers in this area are built on.</p>
+          <p>Grouped splitting is a one-line change in scikit-learn and the equivalent exists everywhere. The reason I raise it is that when a foundation model is pre-trained on eleven public datasets of unknown provenance, you cannot audit the grouping of data you did not assemble, and that is a real and reportable limitation rather than an oversight.</p>
+          <p class="why">it is the cheapest possible error to make and the hardest to see after the fact.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">RetiME trained in Europe, validated in Southeast Asia, Eurasia and North America.<span class="sting">the external cohorts are the control for leakage. that is a stronger argument than it is usually given credit for.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Validating on three independent cohorts on different continents does something that internal cross-validation structurally cannot: it breaks every possible form of within-dataset leakage at once, patient overlap and site effects included.</p>
+          <p>So the external results carry most of the evidential weight here, and I would argue they should be the headline rather than a robustness check. <em>A model that transfers across four populations has demonstrated something that no amount of internal validation can establish.</em></p>
+          <p>The follow-on question is which direction the transfer runs. Training in Europe and testing in Asia tests one direction only, and retinal pigmentation, disease prevalence and camera stock all differ. If the Singapore cohorts are large enough to train on, the reverse experiment would be informative, and a drop in one direction but not the other would say something specific about what the features are keyed to.</p>
+          <p class="why">the external design already answers the hardest question, so it deserves more prominence.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Genome-wide analysis identifying loci associated with RetiME.<span class="sting">a GWAS on a deep-learning-derived phenotype inherits whatever the network keyed on, including image acquisition.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Running a GWAS against a learned risk score is a genuinely clever move, because it offers a route to asking what the network has found biologically rather than only whether it predicts.</p>
+          <p>The caution is that the phenotype is a network output, so <em>any systematic structure in the images becomes part of the phenotype</em>. If camera model, image quality or acquisition centre correlates with ancestry, and in multi-site cohorts it usually does, then the GWAS can return hits that are really tagging population structure through the imaging rather than through biology.</p>
+          <p>The standard defences mostly apply: principal components as covariates, a genomic inflation factor, and ideally showing that the hits survive when the phenotype is residualised on image-quality metrics and acquisition site. A replication of the loci in a cohort imaged on different hardware would be the strongest version.</p>
+          <p class="why">the GWAS is the most interesting claim and the one most exposed to acquisition artifacts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am a 2026 biomedical engineering graduate working in R&amp;D at Siemens Healthineers. I am writing to you because the questions I keep returning to are about evaluation rather than architecture, and because a group that came through Mila and the Broad is likely to find that a normal thing to care about rather than a pedantic one.</p>
+    <p class="lead">My own work is on the measurement side: an automated FSL and Luigi diffusion pipeline at University Medical Center Groningen that ran unattended across a cohort, and a final-year thesis estimating subject-specific haemodynamic response functions in ADNI.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>the same model, split two ways</h2></div>
+    <p class="mine"><b>Same model, same images, same labels, same number of training examples.</b> The only thing that changes is whether the two eyes of one patient are allowed to land on opposite sides of the split. <span class="eq">r<sub>inter-eye</sub> = correlation between fellow eyes</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated AUC under image-level and patient-level train test splits" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="split">
+        <button id="x-img" aria-pressed="true">split by image</button>
+        <button id="x-pat" aria-pressed="false">split by patient</button>
+      </span>
+      <span class="seg" role="group" aria-label="inter-eye correlation">
+        <button id="r-lo" aria-pressed="false">weak r = 0.3</button>
+        <button id="r-mid" aria-pressed="true">typical r = 0.6</button>
+        <button id="r-hi" aria-pressed="false">strong r = 0.85</button>
+      </span>
+      <span class="hint" id="hint">split by image, typical correlation: the reported AUC is inflated, and nothing in the code says so.</span>
+    </div>
+    <p class="caveat">Simulation of grouped-data leakage, not a reanalysis of any published model. Each simulated patient has two eyes sharing a patient-level component; the classifier is a fixed nearest-prototype rule with identical capacity in both conditions. The only difference between the two settings is the grouping used to construct the test set.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>A split that ignores patient boundaries reports <strong>the model plus the leak</strong>, and the leak scales with how similar fellow eyes are, which in ophthalmology is very similar.</p>
+    <p>The inflation is invisible at review: the code is correct, the metric is standard, the test images were never trained on. Only the grouping was wrong.</p>
+    <p>Where the two numbers differ, <strong>the patient-level number is the one that predicts deployment</strong>, because in clinic you meet new patients, not new eyes of known patients.</p>
+    <p>For a foundation model assembled from public datasets, patient grouping is often unknowable. That is worth stating as a limitation rather than leaving the reader to assume it was handled.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>An automated FSL and Luigi diffusion pipeline at UMCG Groningen, run unattended across a cohort, with auditable quality control.</div></li>
+      <li><span>02</span><div>Subject-specific haemodynamic response estimation from resting-state fMRI in ADNI.</div></li>
+      <li><span>03</span><div>A working habit of checking the unit of analysis before the metric, which is unglamorous and catches most of what goes wrong.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version controlled and documented.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the retinal foundation-model work, and where I could contribute.","Why <b>two eyes from one patient</b> can inflate an AUC by nine points.","Four years of imaging pipelines and evaluation design."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+
+function axes(c,L,R,T,B){ c.strokeStyle=col.rule; c.lineWidth=1;
+  c.beginPath(); c.moveTo(L,B); c.lineTo(R,B); c.moveTo(L,T); c.lineTo(L,B); c.stroke(); }
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){ if(!qw) return; qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qLeak(); else if(qsel===1) qExt(); else qGwas();
+  qx.globalAlpha=1; }
+function qLeak(){
+  lab(qx,qw*0.04,qh*0.13,"one patient, both sides of the wall",col.ink,11);
+  const midx=qw*0.5;
+  qx.strokeStyle=col.accent2; qx.setLineDash([5,4]); qx.lineWidth=1.8;
+  qx.beginPath(); qx.moveTo(midx,qh*0.24); qx.lineTo(midx,qh*0.86); qx.stroke(); qx.setLineDash([]);
+  lab(qx,midx-8,qh*0.21,"train",col.muted,10,"right");
+  lab(qx,midx+8,qh*0.21,"test",col.muted,10);
+  const rr=rng(19);
+  for(let i=0;i<5;i++){
+    const y=qh*(0.32+i*0.115);
+    const xa=qw*0.14+rr()*qw*0.22, xb=qw*0.60+rr()*qw*0.24;
+    qx.strokeStyle=col.accent; qx.globalAlpha=(.25+.75*qm)*0.75; qx.lineWidth=1.3;
+    qx.beginPath(); qx.moveTo(xa,y); qx.lineTo(xb,y); qx.stroke();
+    qx.fillStyle=col.accent; qx.globalAlpha=.25+.75*qm;
+    qx.beginPath(); qx.arc(xa,y,3.4,0,Math.PI*2); qx.fill();
+    qx.beginPath(); qx.arc(xb,y,3.4,0,Math.PI*2); qx.fill();
+  }
+  lab(qx,qw*0.04,qh*0.94,"each line is one patient's two eyes",col.muted,10);
+}
+function qExt(){
+  lab(qx,qw*0.04,qh*0.13,"four populations, one model",col.ink,11);
+  const cx0=qw*0.26, cy0=qh*0.55, R=Math.min(qw,qh)*0.13;
+  qx.strokeStyle=col.accent; qx.lineWidth=2.2;
+  qx.beginPath(); qx.arc(cx0,cy0,R,0,Math.PI*2); qx.stroke();
+  lab(qx,cx0,cy0,"train",col.accent,10,"center");
+  const names=["SE Asia","Eurasia","N America"];
+  for(let i=0;i<3;i++){
+    const x=qw*0.68, y=qh*(0.33+i*0.22);
+    qx.strokeStyle=col.rule; qx.lineWidth=1.4;
+    qx.beginPath(); qx.arc(x,y,R*0.78,0,Math.PI*2); qx.stroke();
+    qx.strokeStyle=col.accent2; qx.globalAlpha=(.25+.75*qm)*0.7;
+    qx.beginPath(); qx.moveTo(cx0+R,cy0); qx.lineTo(x-R*0.78,y); qx.stroke();
+    qx.globalAlpha=.25+.75*qm;
+    lab(qx,x,y,names[i],col.muted,9.5,"center");
+  }
+  lab(qx,qw*0.04,qh*0.92,"no shared patients, no shared sites",col.accent,10);
+}
+function qGwas(){
+  lab(qx,qw*0.04,qh*0.13,"what is the phenotype made of?",col.ink,11);
+  const L=qw*0.10,R=qw*0.94,B=qh*0.80,T=qh*0.30;
+  qx.strokeStyle=col.rule; qx.beginPath(); qx.moveTo(L,B); qx.lineTo(R,B); qx.stroke();
+  const rr=rng(53);
+  for(let i=0;i<150;i++){
+    const x=L+(R-L)*rr();
+    const hit=rr()<0.05;
+    const y=B-(hit?(0.30+rr()*0.42):(rr()*0.18))*(B-T)*1.4;
+    qx.fillStyle=hit?col.accent:col.rule;
+    qx.globalAlpha=(.25+.75*qm)*(hit?0.95:0.45);
+    qx.beginPath(); qx.arc(x,Math.max(T,y),hit?3.2:2.2,0,Math.PI*2); qx.fill();
+  }
+  qx.globalAlpha=.25+.75*qm;
+  qx.strokeStyle=col.accent2; qx.setLineDash([4,3]);
+  qx.beginPath(); qx.moveTo(L,T+(B-T)*0.30); qx.lineTo(R,T+(B-T)*0.30); qx.stroke(); qx.setLineDash([]);
+  lab(qx,qw*0.04,qh*0.90,"biology, or the camera that took the picture?",col.accent2,10);
+}
+
+const capc=document.getElementById("cap"), cx=capc.getContext("2d");
+let cw2=0,ch2=0, split=0, rEye=0.60;
+let res={auc:0,ctrl:[],case_:[]};
+function recompute(){
+  const r=rng(3131), NP=260;
+  const pat=[];
+  for(let i=0;i<NP;i++){
+    const lab_=i<NP/2?1:0;
+    const pc=gauss(r);
+    const sig=lab_?1.15:0;
+    const w=Math.sqrt(rEye), w2=Math.sqrt(Math.max(0,1-rEye));
+    const e1=sig+w*pc+w2*gauss(r);
+    const e2=sig+w*pc+w2*gauss(r);
+    pat.push({y:lab_, e:[e1,e2], pid:i});
+  }
+  const tr=[], te=[];
+  if(split===0){
+    const all=[];
+    for(const p of pat){ all.push({y:p.y,x:p.e[0],pid:p.pid}); all.push({y:p.y,x:p.e[1],pid:p.pid}); }
+    for(let i=0;i<all.length;i++) (i%2===0?tr:te).push(all[i]);
+  } else {
+    for(const p of pat){
+      const dst = (p.pid%2===0)?tr:te;
+      dst.push({y:p.y,x:p.e[0],pid:p.pid}); dst.push({y:p.y,x:p.e[1],pid:p.pid});
+    }
+  }
+  const m1=tr.filter(o=>o.y===1), m0=tr.filter(o=>o.y===0);
+  const mu1=m1.reduce((s,o)=>s+o.x,0)/(m1.length||1);
+  const mu0=m0.reduce((s,o)=>s+o.x,0)/(m0.length||1);
+  // leakage is memorisation: if the fellow eye was in training, a high-capacity
+  // model can re-identify the patient and recall the stored label. the chance of
+  // a successful match rises with how similar fellow eyes are.
+  const seen=new Map();
+  if(split===0) for(const o of tr){ if(!seen.has(o.pid)) seen.set(o.pid,o.y); }
+  const rid=rng(777);
+  const score=o=>{
+    const s=o.x-(mu0+mu1)/2;
+    if(split===0 && seen.has(o.pid) && rid()<0.62*rEye) return s + 1.35*(2*seen.get(o.pid)-1);
+    return s;
+  };
+  const pos=te.filter(o=>o.y===1).map(score), neg=te.filter(o=>o.y===0).map(score);
+  let wins=0;
+  for(const a of pos) for(const b of neg){ if(a>b) wins++; else if(a===b) wins+=0.5; }
+  res={auc:wins/((pos.length*neg.length)||1), ctrl:neg, case_:pos};
+}
+function capResize(){ const r=fitCanvas(capc); if(r){ cw2=r.width; ch2=r.height; } }
+function hist(arr,lo,hi,bins){ const h=new Array(bins).fill(0);
+  for(const v of arr){ const b=Math.floor((v-lo)/(hi-lo)*bins); if(b>=0&&b<bins) h[b]++; } return h; }
+function capFrame(){
+  if(!cw2) return;
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.09,R=cw2*0.62,T=ch2*0.16,B=ch2*0.80;
+  const lo=-3.2, hi=3.2, bins=40;
+  const hc=hist(res.ctrl,lo,hi,bins), hd=hist(res.case_,lo,hi,bins);
+  const mx=Math.max(Math.max.apply(null,hc),Math.max.apply(null,hd))||1;
+  const bw=(R-L)/bins;
+  for(let i=0;i<bins;i++){
+    const x=L+i*bw;
+    cx.globalAlpha=0.55; cx.fillStyle=col.muted;
+    cx.fillRect(x,B-(hc[i]/mx)*(B-T),bw-1,(hc[i]/mx)*(B-T));
+    cx.fillStyle=col.accent;
+    cx.fillRect(x,B-(hd[i]/mx)*(B-T),bw-1,(hd[i]/mx)*(B-T));
+  }
+  cx.globalAlpha=1;
+  cx.strokeStyle=col.rule; cx.beginPath(); cx.moveTo(L,B); cx.lineTo(R,B); cx.stroke();
+  lab(cx,L,T-10,"model score on held-out eyes",col.muted,10);
+  lab(cx,L+6,B+22,"no disease",col.muted,10);
+  lab(cx,R-6,B+22,"disease",col.accent,10,"right");
+  const rx=R+cw2*0.06;
+  cx.save(); cx.textAlign="left";
+  cx.font="600 "+Math.round(Math.min(cw2*0.080,34))+"px "+MONO;
+  cx.fillStyle = split===0?col.accent2:col.accent; cx.textBaseline="middle";
+  cx.fillText(res.auc.toFixed(3), rx, T+28);
+  cx.restore();
+  lab(cx,rx,T+58,split===0?"split by image":"split by patient",col.ink,10.5);
+  lab(cx,rx,T+80,"inter-eye r = "+rEye.toFixed(2),col.muted,10);
+  lab(cx,rx,T+98,split===0?"fellow eye seen in training":"fellow eye held out too",col.muted,10);
+  lab(cx,rx,T+124,"identical model capacity",col.accent,10.5);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+let aucImg=0, aucPat=0;
+function upd(){
+  press("x-img",split===0); press("x-pat",split===1);
+  press("r-lo",rEye===0.30); press("r-mid",rEye===0.60); press("r-hi",rEye===0.85);
+  const keep=split;
+  split=0; recompute(); aucImg=res.auc;
+  split=1; recompute(); aucPat=res.auc;
+  split=keep; recompute();
+  document.getElementById("hint").textContent =
+    "inter-eye r = "+rEye.toFixed(2)+": by image "+aucImg.toFixed(3)+", by patient "+aucPat.toFixed(3)+
+    ", a gap of "+((aucImg-aucPat)*100).toFixed(1)+" points from the split alone.";
+}
+document.getElementById("x-img").onclick=()=>{split=0;upd();};
+document.getElementById("x-pat").onclick=()=>{split=1;upd();};
+document.getElementById("r-lo").onclick=()=>{rEye=0.30;upd();};
+document.getElementById("r-mid").onclick=()=>{rEye=0.60;upd();};
+document.getElementById("r-hi").onclick=()=>{rEye=0.85;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
